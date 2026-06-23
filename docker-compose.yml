@@ -1,0 +1,29 @@
+services:
+  mysql-rutinas:
+    image: mysql:8.0
+    container_name: mysql-rutinas
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: db_rutinas
+    ports:
+      - "3309:3306"
+    volumes:
+      - mysql-rutinas-data:/var/lib/mysql
+
+  rutinas-app:
+    build: .
+    container_name: rutinas-microservicio
+    depends_on:
+      - mysql-rutinas
+    environment:
+      DB_HOST: mysql-rutinas
+      DB_PORT: 3306
+      DB_NAME: db_rutinas
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      JWT_SECRET: my-super-secret-key-that-is-long-enough-for-hs256-algorithm-use-only-for-dev
+    ports:
+      - "8086:8086"
+
+volumes:
+  mysql-rutinas-data:
